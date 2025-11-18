@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Order Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #555;
+        }
+        input[type="text"],
+        input[type="tel"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .required::after {
+            content: " *";
+            color: red;
+        }
+        .price-display {
+            margin: 12px 0 8px 0;
+            padding: 12px;
+            background-color: #e9f7ff;
+            border: 1px solid #b8daff;
+            border-radius: 5px;
+            font-weight: bold;
+            color: #007bff;
+            display: none;
+            font-size: 16px;
+            text-align: center;
+        }
+        .advance-note {
+            font-size: 13px;
+            color: #d35400;
+            margin: 10px 0 5px 0;
+            font-style: italic;
+            font-weight: 500;
+            text-align: center;
+        }
+        .pay-confirm-btn {
+            margin-top: 12px;
+            background-color: #28a745;
+            font-weight: 600;
+        }
+        .pay-confirm-btn:hover {
+            background-color: #218838;
+        }
+
+        #finalSubmit {
+            background:#ff9500;
+            display:none;
+            margin-top:12px;
+        }
+        #finalSubmit:hover {
+            background:#e68900;
+        }
+
+        /* Modal Styles */
+        #paymentModal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.75);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        .modal-content h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        .modal-content p {
+            color: #555;
+            font-size: 14px;
+            margin: 8px 0;
+        }
+        .payment-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        .upi-btn {
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.2s;
+        }
+        .upi-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        .phonepe { background: #5f2d8c; }
+        .gpay { background: #4285f4; }
+        .paytm { background: #00baf2; }
+        .upi { background: #28a745; }
+        .cancel-btn {
+            background: #dc3545 !important;
+            margin-top: 10px;
+        }
+        .cancel-btn:hover {
+            background: #c82333 !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Website Order Form</h2>
+    <form id="orderForm">
+        
+        <label for="name" class="required">Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+        <label for="address" class="required">Address</label>
+        <textarea id="address" name="address" placeholder="Write full address" required></textarea>
+
+        <label for="mobile" class="required">Mobile Number</label>
+        <input type="tel" id="mobile" name="mobile" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+
+        <label for="business" class="required">Business Name</label>
+        <input type="text" id="business" name="business" placeholder="Enter your business name" required>
+
+        <label for="business_type" class="required">Business Type</label>
+        <select id="business_type" name="business_type" required>
+            <option value="" disabled selected>Select your business type</option>
+            <option value="retail">Retail</option>
+            <option value="wholesale">Wholesale</option>
+            <option value="manufacturing">Manufacturing</option>
+            <option value="services">Services</option>
+            <option value="ecommerce">E-commerce</option>
+            <option value="other">Other</option>
+        </select>
+
+        <label for="website_pages" class="required">Select page of website</label>
+        <select id="website_pages" name="website_pages" required>
+            <option value="" disabled selected>Select number of pages</option>
+            <option value="0.5|10">Half Page Website (Coming Soon) - ₹10</option>
+            <option value="1|2999">1 Page Website - ₹2999</option>
+            <option value="2|3999">2 Page Website - ₹3999</option>
+            <option value="3|4999">3 Page Website - ₹4999</option>
+            <option value="4|5499">4 Page Website - ₹5499</option>
+            <option value="5|5999">5 Page Website - ₹5999</option>
+            <option value="6|6999">6 Page Website - ₹6999</option>
+            <option value="7|7999">7 Page Website - ₹7999</option>
+            <option value="8|8999">8 Page Website - ₹8999</option>
+            <option value="9|9999">9 Page Website - ₹9999</option>
+            <option value="10|10999">10 Page Website - ₹10999</option>
+            <option value="11|11999">11+ Page (Custom) - Contact</option>
+        </select>
+
+        <p class="advance-note">
+            Pay 30% advance to confirm your order<br>
+            <small>UPI ID: <code>7869khanahsan1@ybl</code> (Yes Bank)</small>
+        </p>
+
+        <div id="price_display" class="price-display"></div>
+
+        <button type="button" class="pay-confirm-btn" id="payConfirmBtn">
+            Pay & Confirm Order
+        </button>
+
+        <button type="button" id="finalSubmit">
+            Final Confirm Order (After Payment)
+        </button>
+    </form>
+</div>
+
+<!-- Payment Modal -->
+<div id="paymentModal">
+    <div class="modal-content">
+        <h3>Choose Payment App</h3>
+        <p>Advance Amount: <strong id="modalAdvance">₹0</strong></p>
+        
+        <div class="payment-buttons">
+            <button class="upi-btn phonepe" onclick="payWith('phonepe')">PhonePe</button>
+            <button class="upi-btn gpay" onclick="payWith('googlepay')">Google Pay</button>
+            <button class="upi-btn paytm" onclick="payWith('paytm')">Paytm</button>
+            <button class="upi-btn upi" onclick="payWith('upi')">Other UPI App</button>
+        </div>
+
+        <button class="upi-btn cancel-btn" onclick="closeModal()">Cancel</button>
+    </div>
+</div>
+
+<script>
+    let selectedPrice = 0;
+    let advanceAmount = 0;
+
+    document.getElementById('website_pages').addEventListener('change', function() {
+        const selected = this.value;
+        const priceDisplay = document.getElementById('price_display');
+        
+        if (selected) {
+            const [pages, priceStr] = selected.split('|');
+            const price = parseFloat(priceStr) || 0;
+            selectedPrice = price;
+            advanceAmount = Math.round(selectedPrice * 0.3);
+
+            const displayPages = pages === "0.5" ? "Half" : pages;
+
+            priceDisplay.innerHTML = `
+                <div style="font-size:15px;">
+                    <strong>${displayPages} Page Website</strong> - ₹${selectedPrice}<br>
+                    <span style="color:#d35400; font-size:14px;">Advance (30%): ₹${advanceAmount}</span>
+                </div>`;
+            priceDisplay.style.display = 'block';
+        } else {
+            selectedPrice = 0;
+            advanceAmount = 0;
+            priceDisplay.style.display = 'none';
+        }
+    });
+
+    document.getElementById('payConfirmBtn').addEventListener('click', function() {
+        if (!selectedPrice || advanceAmount === 0) {
+            alert('Please select your website package first.');
+            return;
+        }
+        document.getElementById('modalAdvance').textContent = `₹${advanceAmount}`;
+        document.getElementById('paymentModal').style.display = 'flex';
+    });
+
+    function closeModal() {
+        document.getElementById('paymentModal').style.display = 'none';
+    }
+
+    // SUPER FAST & SMOOTH PAYMENT FUNCTION
+    function payWith(app) {
+        const upiId = "7869khanahsan1@ybl";
+        const name = encodeURIComponent("Ahsan Web Stack");
+        const amount = advanceAmount;
+        const selectedText = document.getElementById('website_pages').selectedOptions[0].text.split(' - ')[0];
+        const tn = encodeURIComponent(`${selectedText} Website Advance`);
+
+        let url = "";
+        if (app === 'phonepe') url = `phonepe://pay?pa=${upiId}&pn=${name}&am=${amount}&cu=INR&tn=${tn}`;
+        else if (app === 'googlepay') url = `gpay://upi/pay?pa=${upiId}&pn=${name}&am=${amount}&cu=INR&tn=${tn}`;
+        else if (app === 'paytm') url = `paytmmp://pay?pa=${upiId}&pn=${name}&am=${amount}&cu=INR&tn=${tn}`;
+        else url = `upi://pay?pa=${upiId}&pn=${name}&am=${amount}&cu=INR&tn=${tn}`;
+
+        // Turant app kholo — koi alert nahi, koi rukawat nahi
+        window.location.href = url;
+
+        // Baad mein UI update karo (jab user wapas aaye)
+        setTimeout(() => {
+            closeModal();
+            document.getElementById('finalSubmit').style.display = 'block';
+            document.getElementById('payConfirmBtn').style.display = 'none';
+        }, 2000);
+    }
+
+    // Final Confirm → WhatsApp + SMS
+    document.getElementById('finalSubmit').addEventListener('click', function() {
+        const data = {
+            name: document.getElementById('name').value.trim(),
+            address: document.getElementById('address').value.trim(),
+            mobile: document.getElementById('mobile').value.trim(),
+            business: document.getElementById('business').value.trim(),
+            business_type: document.getElementById('business_type').options[document.getElementById('business_type').selectedIndex].text,
+            package: document.getElementById('website_pages').options[document.getElementById('website_pages').selectedIndex].text,
+            total: selectedPrice,
+            advance: advanceAmount
+        };
+
+        const msg = `*New Website Order*%0A%0A` +
+            `*Name:* ${data.name}%0A` +
+            `*Mobile:* ${data.mobile}%0A` +
+            `*Address:* ${data.address}%0A` +
+            `*Business:* ${data.business}%0A` +
+            `*Type:* ${data.business_type}%0A` +
+            `*Package:* ${data.package}%0A` +
+            `*Total:* ₹${data.total}%0A` +
+            `*Advance Paid:* ₹${data.advance}%0A%0A` +
+            `_Payment done. Order confirmed._`;
+
+        const whatsappURL = `https://wa.me/916390227510?text=${msg}`;
+        window.open(whatsappURL, '_blank');
+
+        // Customer ko SMS
+        if (data.mobile && data.mobile.length === 10) {
+            const smsBody = encodeURIComponent(`Thank you ${data.name}!\nYour website order is confirmed.\nAdvance ₹${data.advance} received.\nWe will contact you soon.\nAhsan Web Stack Studio\nCall: 6390227510`);
+            setTimeout(() => {
+                window.location.href = `sms:${data.mobile}?body=${smsBody}`;
+            }, 1000);
+        }
+
+        setTimeout(() => {
+            alert('Order Confirmed Successfully!\nWe have received your advance payment.\nTeam will contact you soon.');
+        }, 1500);
+    });
+
+    // Modal close on outside click
+    window.onclick = function(e) {
+        const modal = document.getElementById('paymentModal');
+        if (e.target === modal) closeModal();
+    };
+</script>
+
+</body>
+</html>
